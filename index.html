@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天平文化の絵画と工芸</title>
+    <!-- Tailwind CSS CDNを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* フォントを明朝体（セリフ体）に変更し、日本語環境で優先的に表示されるように設定 */
+        html { font-family: 'Times New Roman', 'Noto Serif JP', 'HiraMin ProN', serif; }
+        
+        /* 背景色を淡いクリーム色/オレンジ系に変更 */
+        body { background-color: #fefae0; } /* 非常に薄いクリーム色 */
+        
+        .tenpyo-card {
+            /* カード背景を少し濃いクリーム色に */
+            background-color: #fff8e1;
+            border: 1px solid #d4c1a5;
+            box-shadow: 0 8px 10px -5px rgba(139, 69, 19, 0.1), 0 4px 6px -2px rgba(139, 69, 19, 0.05);
+        }
+        /* メインの見出し色を濃い茶色に */
+        .main-heading {
+            color: #8b4513; /* Saddle Brown */
+        }
+        /* アクセントのボーダー色にご指定の #ef7a2c を適用 */
+        .accent-border {
+            border-color: #ef7a2c;
+        }
+        /* セクションタイトルを濃い茶色に */
+        .section-title {
+            color: #8b4513;
+        }
+        /* サブタイトル色をセピアに */
+        .subtitle-color {
+            color: #a0522d; /* Sienna */
+        }
+        /* 絵文字ボタンの基本色にご指定の #ef7a2c を適用 */
+        .emoji-button {
+            background-color: #ef7a2c;
+            box-shadow: 0 4px 6px -1px rgba(239, 122, 44, 0.5); /* 影にも色を反映 */
+        }
+        .emoji-button:hover {
+            background-color: #d46c26; /* ホバー時に少し暗く */
+        }
+
+        /* 説明表示ボックスのスタイル */
+        #descriptionBox {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            max-width: 90%;
+            background-color: #a0522d; /* 茶系の背景 (読みやすいように濃い色を維持) */
+            color: #fff;
+        }
+        .hidden-box {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -40%);
+        }
+        .visible-box {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto tenpyo-card rounded-xl p-6 sm:p-10 my-8">
+
+        <!-- ヘッダー -->
+        <header class="text-center mb-6">
+            <h1 class="text-4xl sm:text-5xl font-extrabold main-heading mb-2">天平文化の美</h1>
+            <p class="text-xl text-gray-600 border-b-2 accent-border pb-4">絵画と工芸に見る国際色豊かな奈良時代</p>
+        </header>
+
+        <!-- 操作説明の追記 -->
+        <div class="text-center mb-8 p-3 bg-red-100 border border-red-400 rounded-lg text-red-800 text-base font-semibold" style="border-color: #ef7a2c; background-color: #fff8e1; color: #8b4513;">
+            💡 各作品の絵文字ボタンをタップ（クリック）すると、詳しい説明が表示されます。
+        </div>
+
+        <!-- 1. 天平文化の概要 -->
+        <section class="mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold section-title mb-4 border-l-4 accent-border pl-3">天平文化とは</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed bg-[#ffedd5] p-4 rounded-lg">
+                <p>天平文化（8世紀前半～中頃）は、奈良時代に都の平城京を中心に栄えた文化です。唐（中国）の影響を強く受け、仏教が国家の保護のもとで隆盛を極めました。聖武天皇による東大寺建立や大仏造立が象徴するように、壮大かつ国際色豊かな特徴を持ちます。美術作品には、写実的で生命力あふれる表現が見られます。</p>
+            </div>
+        </section>
+
+        <!-- 2. 絵画（Painting） -->
+        <section class="mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold section-title mb-6 border-l-4 accent-border pl-3">絵画：写実と仏教美術</h2>
+            
+            <div class="space-y-6">
+                <!-- 薬師寺 吉祥天像 -->
+                <div class="tenpyo-card rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">薬師寺 吉祥天像 (きっしょうてんぞう)</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('吉祥天像', '唐の美人画の影響を受けた、ふくよかで華やかな女性の姿を描いた肖像画。天平絵画の最高傑作の一つです。')">
+                                👸
+                            </button>
+                        </div>
+                        <!-- 解説テキスト -->
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">天平絵画の最高傑作の一つです。ふくよかな顔立ち、鮮やかな色彩、そして細密な衣の表現が特徴です。豊満な体躯と華やかな装飾は、唐の「周昉様式」の美人画の影響を強く示しており、当時の貴族文化の美意識と写実性を伝えています。</p>
+                            <ul class="list-disc list-inside text-sm text-gray-600 mt-3 space-y-1">
+                                <li><span class="font-medium">技法:</span> 麻布彩色</li>
+                                <li><span class="font-medium">特徴:</span> 強い写実性と国際的な唐代美術の影響</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 過去現在絵因果経 -->
+                <div class="bg-[#ffedd5] rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">過去現在絵因果経 (えいんがきょう)</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('過去現在絵因果経', '上段に絵、下段に文を配した形式の巻物で、お釈迦様の物語を描いた初期の絵巻物です。素朴で軽快な画風が特徴です。')">
+                                📜
+                            </button>
+                        </div>
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">奈良時代に盛んに制作された、経典の内容を絵と文章で表現した巻物です。画面の<strong>上段に仏陀の前世と現世の物語（絵）</strong>、下段にその経典の本文（文）が書かれています。</p>
+                            <p class="text-gray-700">素朴で軽快な線描を主とした画風が特徴で、絵巻物の発展における初期の形式を知る上で重要です。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 正倉院 鳥毛立女屏風 -->
+                <div class="tenpyo-card rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">正倉院 鳥毛立女屏風 (ちょうもうりつじょのびょうぶ)</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('鳥毛立女屏風', '樹下に立つ唐風の女性が描かれた屏風。かつては、輪郭線内に鳥の羽を貼り付けて装飾するという特殊な技法が使われていました。')">
+                                🕊️
+                            </button>
+                        </div>
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">樹下に立つ唐風の優雅な女性たちを描いた六扇一対の屏風です。もともとは人物の輪郭線内に<strong>鳥の羽（ヤマドリの羽）</strong>を貼り付けて色彩の代わりにするという特殊な技法が用いられていました。</p>
+                            <p class="text-gray-700">当時の宮廷で流行したファッションや、華やかな女性の姿を伝える貴重な作品であり、天平時代初期の宮廷文化を反映しています。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 工芸（Crafts） -->
+        <section class="mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold section-title mb-6 border-l-4 accent-border pl-3">工芸：正倉院宝物に見る国際性</h2>
+
+            <div class="space-y-6">
+                
+                <!-- 東大寺大仏殿八角灯籠 -->
+                <div class="tenpyo-card rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">東大寺大仏殿 八角灯籠 (はっかくとうろう)</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                         <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('八角灯籠', '東大寺大仏殿の正面にある、天平時代の金工を代表する大型の灯籠。火袋には楽器を奏でる音声菩薩の透かし彫りがあります。')">
+                                🏮
+                            </button>
+                        </div>
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">東大寺大仏殿正面に現存する、天平時代の金工を代表する大作です。火袋（ひぶくろ）の羽目板には、<strong>楽器を奏でる音声菩薩（おんじょうぼさつ）</strong>が透かし彫りで浮き彫りされており、当時の仏教音楽の様子を伝えています。</p>
+                            <p class="text-gray-700">唐風の雄大なデザインと精巧な金属加工技術が融合した、東大寺創建当初の姿を今に伝える貴重な遺構です。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 百万塔と陀羅尼 -->
+                <div class="bg-[#ffedd5] rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">百万塔と陀羅尼 (ひゃくまんとうとだらに)</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('百万塔', '称徳天皇の発願により百万基作られた小さな木製三重塔。内部には、世界最古の印刷物の一つとされる陀羅尼経が納められています。')">
+                                🏯
+                            </button>
+                        </div>
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">称徳天皇の発願により、770年頃に作られた、高さ約20cmの木製三重の小塔です。国家の安寧を祈って<strong>百万基</strong>が制作され、法隆寺などの十大寺に奉納されました。</p>
+                            <p class="text-gray-700">塔内には、世界最古の印刷物の一つとされる<strong>「陀羅尼（だらに、お経を記した紙）」</strong>が納められており、当時の高度な木工技術と印刷技術を示す貴重な遺品です。</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- 螺鈿紫檀五絃琵琶 -->
+                <div class="tenpyo-card rounded-lg p-5">
+                    <h3 class="text-xl font-semibold subtitle-color mb-3">正倉院 螺鈿紫檀五絃琵琶 (らでんしたんのごげんびわ)</h3>
+                    <div class="flex flex-col sm:flex-row-reverse gap-4 items-start">
+                         <!-- 絵文字とクリック機能 -->
+                        <div class="w-full sm:w-1/3 flex-shrink-0 text-center mb-4 sm:mb-0">
+                            <button class="text-6xl p-4 emoji-button hover:bg-[#d46c26] transition rounded-full shadow-lg active:scale-95" 
+                                    onclick="showDescription('五絃琵琶', '胴体に螺鈿や琥珀などの国際色豊かな素材で装飾が施された、正倉院を代表する楽器。唐代の工芸技術の粋を集めた作品です。')">
+                                🎶
+                            </button>
+                        </div>
+                        <!-- 解説テキスト -->
+                        <div class="w-full sm:w-2/3">
+                            <p class="text-gray-700 mb-2">正倉院に伝わる宝物の中でも特に有名です。唐から伝来した五弦琵琶の胴体には、<strong>螺鈿（らでん）</strong>や琥珀、玳瑁（たいまい）を用いた華やかな装飾が施されています。</p>
+                            <p class="text-gray-700">ラクダに乗った人物など異国情緒あふれる文様は、当時のシルクロードを通じた文化交流の広がりを物語っています。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold subtitle-color mb-2">天平工芸の主な技法</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-gray-700">
+                        <p class="p-2 bg-white rounded-md shadow-sm border border-gray-300"><span class="font-medium">螺鈿（らでん）:</span> 貝殻を板に嵌め込む技法。</p>
+                        <p class="p-2 bg-white rounded-md shadow-sm border border-gray-300"><span class="font-medium">平脱（へいだつ）:</span> 金銀の薄板を貼り付け、漆で固める技法。</p>
+                        <p class="p-2 bg-white rounded-md shadow-sm border border-gray-300"><span class="font-medium">木画（もくが）:</span> 象牙や木材の異種素材を組み合わせる寄木細工。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="text-center pt-8 mt-10 border-t accent-border text-gray-600 text-sm">
+            <p>このページは、天平文化の美術様式を簡潔にまとめたものです。絵文字をタップして詳細を確認してください。</p>
+        </footer>
+    </div>
+
+    <!-- 説明表示ボックス（非表示状態） -->
+    <div id="descriptionBox" class="hidden-box p-6 rounded-lg shadow-2xl transition duration-300 pointer-events-none">
+        <h4 id="boxTitle" class="text-lg font-bold border-b border-white/50 pb-2 mb-2"></h4>
+        <p id="boxDescription" class="text-sm"></p>
+    </div>
+
+    <script>
+        /**
+         * 作品名とその説明を受け取り、画面中央に一時的に表示する
+         * @param {string} title - 作品名
+         * @param {string} description - 作品の説明
+         */
+        function showDescription(title, description) {
+            const box = document.getElementById('descriptionBox');
+            const boxTitle = document.getElementById('boxTitle');
+            const boxDescription = document.getElementById('boxDescription');
+
+            // 内容をセット
+            boxTitle.textContent = title;
+            boxDescription.textContent = description;
+
+            // 表示状態にする
+            box.classList.remove('hidden-box');
+            box.classList.add('visible-box');
+            box.style.pointerEvents = 'auto'; // タップで消せるようにする
+
+            // 既に設定されているタイマーがあればクリア
+            if (window.hideTimer) {
+                clearTimeout(window.hideTimer);
+            }
+
+            // 5秒後に自動で非表示にする
+            window.hideTimer = setTimeout(() => {
+                hideDescription();
+            }, 5000);
+        }
+
+        /**
+         * 説明ボックスを非表示にする
+         */
+        function hideDescription() {
+            const box = document.getElementById('descriptionBox');
+            box.classList.remove('visible-box');
+            box.classList.add('hidden-box');
+            box.style.pointerEvents = 'none'; // 非表示中はタップを受け付けない
+        }
+
+        // ボックス自体をクリックしたときも非表示にするイベントリスナーを追加
+        document.getElementById('descriptionBox').addEventListener('click', hideDescription);
+    </script>
+</body>
+</html>
+
